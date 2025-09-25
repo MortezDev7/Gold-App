@@ -28,6 +28,9 @@ class MainActivity : AppCompatActivity() {
     private var isTimeLoaded = false
     private var isPriceLoaded = false
 
+    private var backPressedTime: Long = 0
+    private val exitToastDuration: Long = 4000
+
     private lateinit var recyclerAdapter: RecyclerMainAdapter
     private val refreshHandler = Handler(Looper.getMainLooper())
     private val refreshTimeoutRunnable = Runnable {
@@ -41,6 +44,18 @@ class MainActivity : AppCompatActivity() {
 
         setupUI()
         loadData()
+    }
+    override fun onBackPressed() {
+        if (System.currentTimeMillis() - backPressedTime < exitToastDuration) {
+            super.onBackPressed()
+        } else {
+            Toast.makeText(
+                this,
+                "برای خروج، دوباره دکمه برگشت را بزنید.",
+                Toast.LENGTH_SHORT
+            ).show()
+            backPressedTime = System.currentTimeMillis()
+        }
     }
 
     private fun setupUI() {

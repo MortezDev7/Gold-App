@@ -11,12 +11,13 @@ class FullScreenActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         binding = ActivityFullScreenBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        startActivity(Intent(this, MainActivity::class.java))
+        val intent = Intent(this, MainActivity::class.java)
+        startActivity(intent)
 
-
+        finish()
     }
-
 }
