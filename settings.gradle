@@ -1,0 +1,19 @@
+pluginManagement {
+    repositories {
+        google()          // خیلی مهم
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()          // اینم مهم
+        mavenCentral()
+    }
+}
+
+rootProject.name = "GoldApp"
+include(":app")
+
